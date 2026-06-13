@@ -9395,6 +9395,7 @@ ChartingState.prototype = $extend(MusicBeatState.prototype,{
 		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.FULL,ui_FlxActionMode.A_B);
 		this._pad.set_alpha(0.75);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		MusicBeatState.prototype.create.call(this);
 	}
 	,addSongUI: function() {
@@ -16184,6 +16185,7 @@ FreeplayState.prototype = $extend(MusicBeatState.prototype,{
 		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.FULL,ui_FlxActionMode.A_B);
 		this._pad.set_alpha(0.65);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		MusicBeatState.prototype.create.call(this);
 	}
 	,addSong: function(songName,weekNum,songCharacter) {
@@ -16246,12 +16248,13 @@ FreeplayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		this.scoreText.set_text("PERSONAL BEST:" + Math.round(this.lerpScore));
 		this.positionHighscore();
-		var upP = this._pad.buttonUp.input.current == 2;
-		var downP = this._pad.buttonDown.input.current == 2;
-		var LEFT_P = this._pad.buttonLeft.input.current == 2;
-		var RIGHT_P = this._pad.buttonRight.input.current == 2;
-		var accepted = this._pad.buttonA.input.current == 2;
-		var BACK = this._pad.buttonB.input.current == 2;
+		var _kJP = flixel_FlxG.keys.justPressed;
+		var upP = (this._pad.buttonUp.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(38,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(87,_kJP.status);
+		var downP = (this._pad.buttonDown.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(40,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(83,_kJP.status);
+		var LEFT_P = (this._pad.buttonLeft.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(37,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(65,_kJP.status);
+		var RIGHT_P = (this._pad.buttonRight.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(39,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(68,_kJP.status);
+		var accepted = (this._pad.buttonA.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(13,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(90,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(32,_kJP.status);
+		var BACK = (this._pad.buttonB.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(8,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(27,_kJP.status);
 		if(upP) {
 			this.changeSelection(-1);
 		}
@@ -16500,6 +16503,7 @@ var GameOverSubstate = function(x,y) {
 	this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.NONE,ui_FlxActionMode.A_B);
 	this._pad.set_alpha(0.75);
 	this.add(this._pad);
+	if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 };
 $hxClasses["GameOverSubstate"] = GameOverSubstate;
 GameOverSubstate.__name__ = "GameOverSubstate";
@@ -16511,8 +16515,9 @@ GameOverSubstate.prototype = $extend(MusicBeatSubstate.prototype,{
 	,_pad: null
 	,update: function(elapsed) {
 		MusicBeatSubstate.prototype.update.call(this,elapsed);
-		var ACCEPT = this._pad.buttonA.input.current == 2;
-		var BACK = this._pad.buttonB.input.current == 2;
+		var _kJP = flixel_FlxG.keys.justPressed;
+		var ACCEPT = (this._pad.buttonA.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(13,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(90,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(32,_kJP.status);
+		var BACK = (this._pad.buttonB.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(8,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(27,_kJP.status);
 		if(PlayerSettings.player1.controls._accept.check() || ACCEPT) {
 			this.endBullshit();
 		}
@@ -16633,12 +16638,14 @@ GitarooPause.prototype = $extend(MusicBeatState.prototype,{
 		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.LEFT_RIGHT,ui_FlxActionMode.A);
 		this._pad.set_alpha(0.75);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		MusicBeatState.prototype.create.call(this);
 	}
 	,update: function(elapsed) {
-		var LEFT_P = this._pad.buttonLeft.input.current == 2;
-		var RIGHT_P = this._pad.buttonRight.input.current == 2;
-		var ACCEPT = this._pad.buttonA.input.current == 2;
+		var _kJP = flixel_FlxG.keys.justPressed;
+		var LEFT_P = (this._pad.buttonLeft.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(37,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(65,_kJP.status);
+		var RIGHT_P = (this._pad.buttonRight.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(39,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(68,_kJP.status);
+		var ACCEPT = (this._pad.buttonA.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(13,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(90,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(32,_kJP.status);
 		if(PlayerSettings.player1.controls._leftP.check() || PlayerSettings.player1.controls._rightP.check() || LEFT_P || RIGHT_P) {
 			this.changeThing();
 		}
@@ -17283,6 +17290,7 @@ MainMenuState.prototype = $extend(MusicBeatState.prototype,{
 		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.UP_DOWN,ui_FlxActionMode.A_B);
 		this._pad.set_alpha(0.75);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		MusicBeatState.prototype.create.call(this);
 	}
 	,selectedSomethin: null
@@ -17293,10 +17301,11 @@ MainMenuState.prototype = $extend(MusicBeatState.prototype,{
 			fh.set_volume(fh._volume + 0.5 * flixel_FlxG.elapsed);
 		}
 		if(!this.selectedSomethin) {
-			var UP_P = this._pad.buttonUp.input.current == 2;
-			var DOWN_P = this._pad.buttonDown.input.current == 2;
-			var BACK = this._pad.buttonB.input.current == 2;
-			var ACCEPT = this._pad.buttonA.input.current == 2;
+			var _kJP = flixel_FlxG.keys.justPressed;
+			var UP_P = (this._pad.buttonUp.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(38,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(87,_kJP.status);
+			var DOWN_P = (this._pad.buttonDown.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(40,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(83,_kJP.status);
+			var BACK = (this._pad.buttonB.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(8,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(27,_kJP.status);
+			var ACCEPT = (this._pad.buttonA.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(13,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(90,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(32,_kJP.status);
 			if(UP_P) {
 				flixel_FlxG.sound.play(Paths.sound("scrollMenu"));
 				this.changeItem(-1);
@@ -18303,6 +18312,7 @@ var PauseSubState = function(x,y) {
 	this._pad.set_alpha(0.75);
 	this.add(this._pad);
 	this._pad.set_cameras(this.get_cameras());
+	if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 };
 $hxClasses["PauseSubState"] = PauseSubState;
 PauseSubState.__name__ = "PauseSubState";
@@ -18336,9 +18346,10 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 			fh.set_volume(fh._volume + 0.01 * elapsed);
 		}
 		MusicBeatSubstate.prototype.update.call(this,elapsed);
-		var upP = this._pad.buttonUp.input.current == 2;
-		var downP = this._pad.buttonDown.input.current == 2;
-		var accepted = this._pad.buttonA.input.current == 2;
+		var _kJP = flixel_FlxG.keys.justPressed;
+		var upP = (this._pad.buttonUp.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(38,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(87,_kJP.status);
+		var downP = (this._pad.buttonDown.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(40,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(83,_kJP.status);
+		var accepted = (this._pad.buttonA.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(13,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(90,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(32,_kJP.status);
 		if(upP) {
 			this.changeSelection(-1);
 		}
@@ -19076,6 +19087,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this._pad.set_alpha(0.75);
 		this._pad.set_cameras([camcontrol]);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		var ybar = this.downscroll_isenabled ? flixel_FlxG.height * 0.1 : flixel_FlxG.height * 0.9;
 		this.healthBarBG = new flixel_FlxSprite(0,ybar).loadGraphic(Paths.getPath("images/" + "healthBar" + ".png","IMAGE",null));
 		var _this = this.healthBarBG;
@@ -19663,7 +19675,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		MusicBeatState.prototype.update.call(this,elapsed);
 		this.scoreTxt.set_text("Score: " + this.songScore + " | Misses: " + this.songMisses);
 		var _this = flixel_FlxG.keys.justPressed;
-		var enterPressed = _this.keyManager.checkStatusUnsafe(13,_this.status);
+		var enterPressed = _this.keyManager.checkStatusUnsafe(13,_this.status) || _this.keyManager.checkStatusUnsafe(27,_this.status);
 		if((this._pad.buttonB2.input.current == 2 || enterPressed) && this.startedCountdown && this.canPause) {
 			this.persistentUpdate = false;
 			this.persistentDraw = true;
@@ -21085,6 +21097,7 @@ StoryMenuState.prototype = $extend(MusicBeatState.prototype,{
 		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.FULL,ui_FlxActionMode.A_B);
 		this._pad.set_alpha(0.75);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		MusicBeatState.prototype.create.call(this);
 	}
 	,update: function(elapsed) {
@@ -21098,17 +21111,19 @@ StoryMenuState.prototype = $extend(MusicBeatState.prototype,{
 		this.grpLocks.forEach(function(lock) {
 			lock.set_y(_gthis.grpWeekText.members[lock.ID].y);
 		});
-		var UP_P = this._pad.buttonUp.input.current == 2;
-		var RIGHT_P = this._pad.buttonRight.input.current == 2;
-		var DOWN_P = this._pad.buttonDown.input.current == 2;
-		var LEFT_P = this._pad.buttonLeft.input.current == 2;
+		var _kJP = flixel_FlxG.keys.justPressed;
+		var _kP = flixel_FlxG.keys.pressed;
+		var UP_P = (this._pad.buttonUp.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(38,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(87,_kJP.status);
+		var RIGHT_P = (this._pad.buttonRight.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(39,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(68,_kJP.status);
+		var DOWN_P = (this._pad.buttonDown.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(40,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(83,_kJP.status);
+		var LEFT_P = (this._pad.buttonLeft.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(37,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(65,_kJP.status);
 		var _this = this._pad.buttonRight.input;
-		var RIGHT = _this.current == 1 || _this.current == 2;
+		var RIGHT = (_this.current == 1 || _this.current == 2) || _kP.keyManager.checkStatusUnsafe(39,_kP.status) || _kP.keyManager.checkStatusUnsafe(68,_kP.status);
 		var _this = this._pad.buttonLeft.input;
-		var LEFT = _this.current == 1 || _this.current == 2;
-		var ACCEPT = this._pad.buttonA.input.current == 2;
-		var BACK = this._pad.buttonB.input.current == 2;
-		var BACK = this._pad.buttonB.input.current == 2;
+		var LEFT = (_this.current == 1 || _this.current == 2) || _kP.keyManager.checkStatusUnsafe(37,_kP.status) || _kP.keyManager.checkStatusUnsafe(65,_kP.status);
+		var ACCEPT = (this._pad.buttonA.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(13,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(90,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(32,_kJP.status);
+		var BACK = (this._pad.buttonB.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(8,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(27,_kJP.status);
+		var BACK = (this._pad.buttonB.input.current == 2) || _kJP.keyManager.checkStatusUnsafe(8,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(27,_kJP.status);
 		if(!this.movedBack) {
 			if(!this.selectedWeek) {
 				if(UP_P) {
@@ -21670,7 +21685,7 @@ TitleState.prototype = $extend(MusicBeatState.prototype,{
 			flixel_FlxG.set_fullscreen(!flixel_FlxG.get_fullscreen());
 		}
 		var _this = flixel_FlxG.keys.justPressed;
-		var pressedEnter = _this.keyManager.checkStatusUnsafe(13,_this.status);
+		var pressedEnter = _this.keyManager.checkStatusUnsafe(13,_this.status) || _this.keyManager.checkStatusUnsafe(90,_this.status) || _this.keyManager.checkStatusUnsafe(32,_this.status);
 		if(flixel_FlxG.mouse._leftButton.current == 2) {
 			pressedEnter = true;
 		}
@@ -108115,6 +108130,16 @@ lime_utils_UInt8ClampedArray._clamp = function(_in) {
 		return _out;
 	}
 };
+// PC support: detect mobile device
+function __isMobileDevice() {
+	var hasTouchPoints = (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+	var hasMsTouch = (navigator.msMaxTouchPoints && navigator.msMaxTouchPoints > 0);
+	var isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(navigator.userAgent);
+	var isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+	return hasTouchPoints || hasMsTouch || isMobileUA || isCoarsePointer;
+}
+var __FUNKIN_IS_MOBILE = __isMobileDevice();
+
 var mobilecontrols_Mobilecontrols = function() {
 	this.config = new Config();
 	this.controlmode = 0;
@@ -108123,31 +108148,37 @@ var mobilecontrols_Mobilecontrols = function() {
 	this.hitboxisenabled = false;
 	flixel_group_FlxTypedSpriteGroup.call(this);
 	this.downscroll_isenabled = this.config.getdownscroll();
-	this.controlmode = this.config.getcontrolmode();
-	switch(this.controlmode) {
-	case 1:
-		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.FULL,ui_FlxActionMode.NONE);
-		this._pad.set_alpha(0.75);
-		this.add(this._pad);
-		break;
-	case 2:
+	// On PC, force keyboard mode (mode 2) regardless of saved setting
+	if (!__FUNKIN_IS_MOBILE) {
 		this.keyboardisenabled = true;
-		break;
-	case 3:
-		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.RIGHT_FULL,ui_FlxActionMode.NONE);
-		this._pad.set_alpha(0.75);
-		this.add(this._pad);
-		this._pad = this.config.loadcustom(this._pad);
-		break;
-	case 4:
-		this._hitbox = new ui_Hitbox();
-		this.hitboxisenabled = true;
-		this.add(this._hitbox);
-		break;
-	default:
-		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.RIGHT_FULL,ui_FlxActionMode.NONE);
-		this._pad.set_alpha(0.75);
-		this.add(this._pad);
+		this.controlmode = 2;
+	} else {
+		this.controlmode = this.config.getcontrolmode();
+		switch(this.controlmode) {
+		case 1:
+			this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.FULL,ui_FlxActionMode.NONE);
+			this._pad.set_alpha(0.75);
+			this.add(this._pad);
+			break;
+		case 2:
+			this.keyboardisenabled = true;
+			break;
+		case 3:
+			this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.RIGHT_FULL,ui_FlxActionMode.NONE);
+			this._pad.set_alpha(0.75);
+			this.add(this._pad);
+			this._pad = this.config.loadcustom(this._pad);
+			break;
+		case 4:
+			this._hitbox = new ui_Hitbox();
+			this.hitboxisenabled = true;
+			this.add(this._hitbox);
+			break;
+		default:
+			this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.RIGHT_FULL,ui_FlxActionMode.NONE);
+			this._pad.set_alpha(0.75);
+			this.add(this._pad);
+		}
 	}
 };
 $hxClasses["mobilecontrols.Mobilecontrols"] = mobilecontrols_Mobilecontrols;
@@ -154950,7 +154981,8 @@ var options_CustomControlsState = function() {
 	}
 	bg.set_antialiasing(true);
 	if(this._saveconrtol.data.buttonsmode == null) {
-		this.curSelected = 0;
+		// On PC, default to keyboard mode (2); on mobile, default to right control (0)
+		this.curSelected = __FUNKIN_IS_MOBILE ? 0 : 2;
 	} else {
 		this.curSelected = this._saveconrtol.data.buttonsmode[0];
 	}
@@ -155037,12 +155069,18 @@ options_CustomControlsState.prototype = $extend(MusicBeatSubstate.prototype,{
 	,update: function(elapsed) {
 		MusicBeatSubstate.prototype.update.call(this,elapsed);
 		var androidback = false;
-		if(this.exitbutton.input.current == -1 || androidback) {
+		var _kJP = flixel_FlxG.keys.justPressed;
+		var kbBack = _kJP.keyManager.checkStatusUnsafe(8,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(27,_kJP.status);
+		var kbLeft = _kJP.keyManager.checkStatusUnsafe(37,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(65,_kJP.status);
+		var kbRight = _kJP.keyManager.checkStatusUnsafe(39,_kJP.status) || _kJP.keyManager.checkStatusUnsafe(68,_kJP.status);
+		if(this.exitbutton.input.current == -1 || androidback || kbBack) {
 			var nextState = new options_OptionsMenu();
 			if(flixel_FlxG.game._state.switchTo(nextState)) {
 				flixel_FlxG.game._requestedState = nextState;
 			}
 		}
+		if(kbLeft) { this.changeSelection(-1); }
+		if(kbRight) { this.changeSelection(1); }
 		var _g = 0;
 		var _g1 = flixel_FlxG.touches.list;
 		while(_g < _g1.length) {
@@ -155406,15 +155444,24 @@ options_OptionsMenu.prototype = $extend(MusicBeatState.prototype,{
 		this._pad = new ui_FlxVirtualPad(ui_FlxDPadMode.UP_DOWN,ui_FlxActionMode.A_B);
 		this._pad.set_alpha(0.75);
 		this.add(this._pad);
+		if (!__FUNKIN_IS_MOBILE) { this._pad.set_visible(false); this._pad.set_alpha(0); }
 		MusicBeatState.prototype.create.call(this);
 	}
 	,update: function(elapsed) {
 		MusicBeatState.prototype.update.call(this,elapsed);
 		if(!this.insubstate) {
-			this.UP_P = this._pad.buttonUp.input.current == -1;
-			this.DOWN_P = this._pad.buttonDown.input.current == -1;
-			this.BACK = this._pad.buttonB.input.current == 2;
-			this.ACCEPT = this._pad.buttonA.input.current == -1;
+			var _kUp = flixel_FlxG.keys.justReleased;
+			var _kDown = flixel_FlxG.keys.justReleased;
+			var _kAccept = flixel_FlxG.keys.justReleased;
+			var _kBack = flixel_FlxG.keys.justPressed;
+			var kbUp = _kUp.keyManager.checkStatusUnsafe(38,_kUp.status) || _kUp.keyManager.checkStatusUnsafe(87,_kUp.status);
+			var kbDown = _kDown.keyManager.checkStatusUnsafe(40,_kDown.status) || _kDown.keyManager.checkStatusUnsafe(83,_kDown.status);
+			var kbAccept = _kAccept.keyManager.checkStatusUnsafe(13,_kAccept.status) || _kAccept.keyManager.checkStatusUnsafe(90,_kAccept.status) || _kAccept.keyManager.checkStatusUnsafe(32,_kAccept.status);
+			var kbBack = _kBack.keyManager.checkStatusUnsafe(8,_kBack.status) || _kBack.keyManager.checkStatusUnsafe(27,_kBack.status);
+			this.UP_P = (this._pad.buttonUp.input.current == -1) || kbUp;
+			this.DOWN_P = (this._pad.buttonDown.input.current == -1) || kbDown;
+			this.BACK = (this._pad.buttonB.input.current == 2) || kbBack;
+			this.ACCEPT = (this._pad.buttonA.input.current == -1) || kbAccept;
 		}
 		if(this.ACCEPT) {
 			var daSelected = this.menuItems[this.curSelected];
